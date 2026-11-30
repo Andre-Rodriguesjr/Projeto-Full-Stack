@@ -1,3 +1,5 @@
+/* CONFIGURAÇÕES GERAIS */
+
 * {
     margin: 0;
     padding: 0;
@@ -8,8 +10,7 @@
 body {
     background: #121212;
     color: white;
-
-    main-height: 100vh;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
@@ -19,48 +20,33 @@ main {
     padding: 30px;
 }
 
+/* HEADER */
+
 header {
     height: 80px;
-
     background: black;
-
     display: flex;
     align-items: center;
     justify-content: flex-end;
-
     padding: 0 30px;
-
     border-bottom: 3px solid #ff1e1e;
-
     position: relative;
 }
 
 header h1 {
     text-transform: uppercase;
-
     position: absolute;
-
     left: 50%;
-
     transform: translateX(-50%);
-}
-
-.user-link{
-    text-decoration: none;
-}
-
-header h1 {
-    text-transform: uppercase;
+    white-space: nowrap;
 }
 
 .vermelho {
     color: #ff1e1e;
 }
 
-.menu-btn {
-    font-size: 35px;
-    cursor: pointer;
-    color: #ff1e1e;
+.user-link {
+    text-decoration: none;
 }
 
 .user-icon {
@@ -68,61 +54,58 @@ header h1 {
     cursor: pointer;
 }
 
-h2{
-    color: white;
-    display: flex;
-    justify-content: center;
-    margin-top: 40px;
-}
-
+/* FORMULÁRIO ADMIN */
 
 .form-admin {
-
-    width: 500px;
+    width: 600px;
+    max-width: 100%;
+    min-height: 650px;
 
     margin: 50px auto;
 
     background: #1b1b1b;
-
     border: 1px solid #333;
-
     border-radius: 15px;
 
-    padding: 35px;
+    padding: 40px;
 
     display: flex;
-
     flex-direction: column;
-
-    gap: 18px;
+    align-items: center;
 }
 
 .form-admin h2 {
-
-    text-align: center;
-
     color: #ff1e1e;
+    text-align: center;
+    margin: 25px 0 35px;
+}
 
-    margin-bottom: 10px;
+/* ORGANIZAÇÃO DOS INPUTS */
+
+.form-admin form {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 22px;
 }
 
 .form-admin input,
 .form-admin select {
-
-    width: 100%;
+    width: 85%;
+    height: 55px;
 
     padding: 15px;
 
     border: 1px solid #333;
-
     border-radius: 8px;
 
     background: #252525;
-
     color: white;
 
     font-size: 15px;
-
     outline: none;
 
     transition: 0.3s;
@@ -130,39 +113,256 @@ h2{
 
 .form-admin input:focus,
 .form-admin select:focus {
-
     border-color: #ff1e1e;
 }
 
 .form-admin input::placeholder {
-
     color: #999;
 }
 
-.form-admin button {
+/* BOTÕES DO FORMULÁRIO */
 
-    height: 50px;
+.form-admin button {
+    width: 85%;
+    height: 55px;
 
     border: none;
-
     border-radius: 8px;
 
     background: #ff1e1e;
-
     color: white;
 
     font-size: 16px;
-
     font-weight: bold;
 
     cursor: pointer;
-
     transition: 0.3s;
 }
 
 .form-admin button:hover {
-
     background: #d10000;
-
     transform: translateY(-2px);
+}
+
+#cancelEdit {
+    background: #444;
+}
+
+#cancelEdit:hover {
+    background: #555;
+}
+
+#formMessage {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* LISTAGEM DE PRODUTOS */
+
+.products-admin {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px 0 50px;
+    text-align: center;
+
+}
+
+.products-admin h2 {
+    text-align: center;
+    color: #ff1e1e;
+    margin-bottom: 35px;
+}
+
+#filterCategory {
+    width: 280px;
+    height: 48px;
+
+    padding: 0 15px;
+    margin-bottom: 30px;
+
+    background-color: #1b1b1b;
+    color: white;
+
+    border: 1px solid #444;
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    cursor: pointer;
+    outline: none;
+
+    transition: 0.3s;
+}
+
+/* Quando clicar no select */
+#filterCategory:focus {
+    border-color: #ff1e1e;
+    box-shadow: 0 0 8px rgba(255, 30, 30, 0.3);
+}
+
+/* Opções */
+#filterCategory option {
+    background-color: #1b1b1b;
+    color: white;
+    padding: 10px;
+}
+
+/* Efeito ao passar o mouse */
+#filterCategory:hover {
+    border-color: #ff1e1e;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* GRADE DE PRODUTOS */
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* CARD DO PRODUTO */
+
+.product-card {
+    background: #1b1b1b;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 20px;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    border-color: #ff1e1e;
+    transform: translateY(-4px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    background: #252525;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.product-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: white;
+}
+
+.product-card p {
+    color: #bbb;
+    font-size: 14px;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.product-price {
+    color: #ff1e1e !important;
+    font-size: 19px !important;
+    font-weight: bold;
+}
+
+/* BOTÕES DOS CARDS */
+
+.product-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.product-actions button {
+    flex: 1;
+    min-height: 40px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-edit {
+    background: #333;
+}
+
+.btn-edit:hover {
+    background: #555;
+}
+
+.btn-delete {
+    background: #d10000;
+}
+
+.btn-delete:hover {
+    background: #a00000;
+}
+
+/* MENSAGENS DOS PRODUTOS */
+
+.products-message {
+    text-align: center;
+    color: #999;
+    grid-column: 1 / -1;
+    padding: 30px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+    .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 17px;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    .form-admin {
+        padding: 30px 20px;
+        min-height: auto;
+    }
+
+    .form-admin input,
+    .form-admin select,
+    .form-admin button {
+        width: 100%;
+    }
+
+
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-card img {
+        height: 180px;
+    }
+
+
+    .products-admin {
+        background-color: red;
+    }
+
+
 }

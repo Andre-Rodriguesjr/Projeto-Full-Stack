@@ -5,13 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/admin.css">
-    <title>ADMIN</title>
+    <title>ADMIN - Loja do Mestre André</title>
 </head>
 
 <body>
 
     <header>
-
         <h1>
             <span class="vermelho">Loja</span> do mestre André
         </h1>
@@ -19,35 +18,70 @@
         <a href="adminLogin.html" class="user-link">
             <div class="user-icon">👤</div>
         </a>
-
     </header>
 
-    <div class="form-admin">
+    <main>
 
-        <h2>Adicionar Produto</h2>
+        <!-- Formulário de cadastro -->
+        <section class="form-admin">
 
-        <input type="text" placeholder="Nome do produto">
+            <h2 id="formTitle">Adicionar Produto</h2>
 
-        <input type="text" placeholder="Descrição do produto">
+            <form id="productForm">
 
-        <input type="" placeholder="Preço do produto">
+                <input type="hidden" id="productId">
 
-        <select>
-            <option>Selecione uma categoria</option>
-            <option>Celulares</option>
-            <option>Games</option>
-            <option>Periféricos</option>
-            <option>Peças de Computador</option>
-            <option>Video Games</option>
-        </select>
+                <input type="text" id="name" placeholder="Nome do produto" required>
 
-        <input type="text" placeholder="URL da imagem">
+                <input type="text" id="description" placeholder="Descrição do produto" required>
 
-        <input type="" placeholder="Estoque do produto">
+                <input type="number" id="price" placeholder="Preço do produto" min="0.01" step="0.01" required>
 
-        <button>Adicionar Produto</button>
+                <select id="categoryId" required>
+                    <option value="">Carregando categorias...</option>
+                </select>
 
-    </div>
+                <input type="text" id="imageURL" placeholder="URL da imagem" required>
+
+                <input type="number" id="quantity" placeholder="Estoque do produto" min="0" step="1" required>
+
+                <button type="submit" id="submitButton">
+                    Adicionar Produto
+                </button>
+
+                <button type="button" id="cancelEdit" hidden>
+                    Cancelar edição
+                </button>
+
+            </form>
+
+            <p id="formMessage"></p>
+
+        </section>
+
+        <!-- Listagem de produtos -->
+        <section class="products-admin">
+
+            <h2>Produtos cadastrados</h2>
+
+            <select id="filterCategory">
+                <option value="">Todas as categorias</option>
+            </select>
+
+            <div id="productsList" class="products-grid">
+                <!-- Os produtos serão inseridos aqui pelo JavaScript -->
+            </div>
+
+        </section>
+
+
+
+
+    </main>
+
+
+
+    <script src="javascript/admin.js"></script>
 
 </body>
 
