@@ -21,11 +21,16 @@
             <span class="vermelho">Loja</span> do mestre André
         </h1>
 
-        <a href="login.html" class="user-link" id="userLink">
-            <div class="user-icon">👤</div>
-            <span id="userName">Entrar</span>
-        </a>
+        <div class="header-acoes">
+            <a href="carrinho.html" class="cart-link" id="cartLink">
+                🛒 <span id="cartCount">0</span>
+            </a>
 
+            <a href="login.html" class="user-link" id="userLink">
+                <div class="user-icon">👤</div>
+                <span id="userName">Entrar</span>
+            </a>
+        </div>
     </header>
 
     <aside id="sidebar">
@@ -33,12 +38,24 @@
         <h2 id="sidebarcatego">Categorias</h2>
 
         <ul>
-            <a href="index.html"> <li>Todos os produtos</li></a>
-            <a href="celulares.html"> <li>Celulares</li></a>
-            <a href="games.html"> <li>Games</li></a>
-            <a href="perifericos.html"> <li>Perifericos</li></a>
-            <a href="pecas.html"> <li>Peças de computador</li></a>
-            <a href="videoGames.html"> <li>Video games</li></a>
+            <a href="index.html">
+                <li>Todos os produtos</li>
+            </a>
+            <a href="celulares.html">
+                <li>Celulares</li>
+            </a>
+            <a href="games.html">
+                <li>Games</li>
+            </a>
+            <a href="perifericos.html">
+                <li>Perifericos</li>
+            </a>
+            <a href="pecas.html">
+                <li>Peças de computador</li>
+            </a>
+            <a href="videoGames.html">
+                <li>Video games</li>
+            </a>
             <a href="admin.html" id="adminLink" class="admin-link">⚙ Painel Administrativo</a>
         </ul>
 
@@ -58,7 +75,7 @@
 
         </section>
 
-        
+
         <!-- Listagem de produtos -->
         <section class="products-admin">
 
@@ -74,7 +91,8 @@
     </footer>
 
 
-        <script src="javascript/index.js"></script>
+    <script src="javascript/carrinho-utils.js"></script>
+    <script src="javascript/index.js"></script>
 </body>
 
 </html>
