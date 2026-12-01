@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/carrinho.css">
-    <title>Carrinho</title>
+    <title>Carrinho - Loja do mestre André</title>
 </head>
 
 <body>
@@ -16,10 +16,16 @@
             <span class="vermelho">Loja</span> do mestre André
         </h1>
 
-        <a href="cadastro.html" class="user-link">
-            <div class="user-icon">👤</div>
-        </a>
+        <div class="header-acoes">
+            <a href="carrinho.html" class="cart-link" id="cartLink">
+                🛒 <span id="cartCount">0</span>
+            </a>
 
+            <a href="login.html" class="user-link" id="userLink">
+                <div class="user-icon">👤</div>
+                <span id="userName">Entrar</span>
+            </a>
+        </div>
     </header>
 
     <aside id="sidebar">
@@ -45,25 +51,35 @@
             <a href="videoGames.html">
                 <li>Video games</li>
             </a>
+            <a href="admin.html" id="adminLink" class="admin-link">⚙ Painel Administrativo</a>
         </ul>
 
     </aside>
 
-    <div class="titulo">
-        <h2>Carrinho de Compras</h2>
-    </div>
+    <main>
+        <div class="titulo">
+            <h2>Carrinho de Compras</h2>
+        </div>
 
+        <div class="carrinho-layout">
+            <div class="produtos" id="cartItemsList"></div>
 
-    <div class="produtos">
+            <aside class="resumo-carrinho" id="cartSummary">
+                <h3>Resumo do Pedido</h3>
+                <p>Itens: <span id="totalItens">0</span></p>
+                <p class="total-preco">Total: <span id="totalValor">R$ 0,00</span></p>
+                <button type="button" id="btnFinalizar">Finalizar Compra</button>
+                <button type="button" id="btnLimpar">Limpar Carrinho</button>
+            </aside>
+        </div>
+    </main>
 
+    <footer>
+        <p>&copy; 2026 Loja do mestre André. Todos os direitos reservados.</p>
+    </footer>
 
-
-
-
-    </div>
-
-
-    <script src="javascript/index.js"></script>
+    <script src="javascript/carrinho-utils.js"></script>
+    <script src="javascript/carrinho.js"></script>
 </body>
 
 </html>

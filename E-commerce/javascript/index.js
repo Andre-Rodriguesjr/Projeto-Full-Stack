@@ -35,14 +35,18 @@ if (user) {
 const API_URL = "http://localhost:8080/product"; // ajuste para a rota real do seu controller
 const productsList = document.getElementById("productsList");
 const filterCategory = document.getElementById("filterCategory");
+const pageCategory = document.body.dataset.category ? document.body.dataset.category.trim() : "";
 
 async function carregarProdutosHome() {
     if (!productsList) return;
 
     try {
-        const categoriaSelecionada = filterCategory ? filterCategory.value : "";
+        const categoriaSelecionada = filterCategory
+            ? filterCategory.value.trim()
+            : pageCategory;
+
         const url = categoriaSelecionada
-            ? `${API_URL}/category/${categoriaSelecionada}`
+            ? `${API_URL}/category/${encodeURIComponent(categoriaSelecionada)}`
             : API_URL;
 
         const response = await fetch(url);
@@ -94,7 +98,11 @@ async function carregarProdutosHome() {
             botaoComprar.classList.add("btn-buy");
 
             botaoComprar.addEventListener("click", () => {
-                console.log("Produto selecionado para compra:", produto);
+                if (!produto.id) {
+                    console.warn("Produto sem ID:", produto);
+                    return;
+                }
+                window.location.href = `produto.html?id=${encodeURIComponent(produto.id)}`;
             });
 
             card.appendChild(imagem);
